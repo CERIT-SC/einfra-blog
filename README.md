@@ -39,8 +39,10 @@ Hinode is a clean blog theme for [Hugo][hugo], an open-source static site genera
 
 ## Prerequisites
 
-Hinode is a theme that uses [Hugo modules][hugo_modules] to install and maintain various components. The Hinode template requires the following software to be installed on your local machine. The Hugo binary itself is embedded as an npm binary.
+Hinode is a theme that uses [Hugo modules][hugo_modules] to install and maintain various components. The Hinode template requires the following software to be installed on your local machine. The project's Docker image includes Hugo Extended 0.173.1 and Dart Sass 1.109.0.
 
+- [Hugo Extended][hugo] 0.173.1 or later
+- [Dart Sass][dart_sass] 1.109.0 (Hinode does not support Dart Sass 2.x)
 - [Git][git_download]
 - [Go binary][golang_download]
 - [Node.js][nodejs] (it includes npm)
@@ -66,6 +68,7 @@ Hinode is a theme that uses [Hugo modules][hugo_modules] to install and maintain
 You can now run `npm run start` to start a local development server.
 
 <!-- MARKDOWN LINKS -->
+[dart_sass]: https://sass-lang.com/dart-sass/
 [docs]: https://gethinode.com/docs
 [git_download]: https://git-scm.com
 [golang_download]: https://go.dev/dl/

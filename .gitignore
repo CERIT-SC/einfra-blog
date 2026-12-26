@@ -3,6 +3,7 @@ prebuild/
 public/
 resources/
 node_modules/
+assets/jsconfig.json
 
 .DS_store
 .hugo_build.lock

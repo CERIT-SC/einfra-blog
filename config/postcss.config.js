@@ -1,8 +1,3 @@
-const autoprefixer = require('autoprefixer')({})
-const cssnano = require('cssnano')({
-  preset: 'advanced'
-})
-const whitelister = require('purgecss-whitelister')
 const purgeImport = require('@fullhuman/postcss-purgecss')
 const purgeCSSPlugin = purgeImport.purgeCSSPlugin || purgeImport.default || purgeImport
 const purgecss = purgeCSSPlugin({
@@ -11,43 +6,98 @@ const purgecss = purgeCSSPlugin({
     const els = JSON.parse(content).htmlElements
     return [...(els.tags || []), ...(els.classes || []), ...(els.ids || [])]
   },
-  dynamicAttributes: ['data-bs-theme', 'data-bs-theme-animate'],
-  safelist: ['was-validated',
-    ...whitelister([
-      './assets/scss/theme/fonts.scss',
-      './assets/scss/theme/theme.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/common/_styles.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_clipboard.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_command.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_nav.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_navbar.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_search.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_sidebar.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_syntax.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_syntax-dark.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_syntax-light.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/components/_table.scss',
-      './_vendor/github.com/gethinode/hinode/assets/scss/theme/fonts.scss',
-      './_vendor/github.com/gethinode/mod-cookieyes/v2/assets/scss/cookieyes.scss',
-      './_vendor/github.com/gethinode/mod-flexsearch/v2/assets/scss/modules/flexsearch/flexsearch.scss',
-      './_vendor/github.com/gethinode/mod-katex/dist/katex.scss',
-      './_vendor/github.com/gethinode/mod-leaflet/dist/leaflet.scss',
-      './_vendor/github.com/gethinode/mod-simple-datatables/dist/simple-datatables.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_carousel.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_dropdown.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_modal.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_reboot.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_tooltip.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_transitions.scss',
-      './_vendor/github.com/twbs/bootstrap/scss/_utilities.scss'
-    ])
-  ]
+  dynamicAttributes: [
+    'aria-expanded',
+    'data-bs-theme',
+    'data-bs-main-theme',
+    'data-bs-theme-animate',
+    'data-transparent',
+    'role',
+    'type',
+    'class'
+  ],
+  fontFace: false,
+  safelist: {
+    standard: [
+      'was-validated',
+      'show',
+      'showing',
+      'hiding',
+      'active',
+      'disabled',
+      'collapsed',
+      'collapsing',
+      'no-header',
+      'no-footer',
+      'th-inner',
+      'sortable',
+      'sortable-center',
+      'both',
+      'desc',
+      'asc',
+      'table-wrap',
+      'table-border-bottom-wrap',
+      'd-none',
+      'search-data-table',
+      'search-input',
+      'float-right',
+      'float-left'
+    ],
+    deep: [
+      /modal/,
+      /dropdown/,
+      /carousel/,
+      /tooltip/,
+      /popover/,
+      /collapse/,
+      /offcanvas/,
+      /datatable/,
+      /form-select/,
+      /form-control/,
+      /btn-group/,
+      /table-responsive/,
+      /chroma/,
+      /syntax-highlight/,
+      /codeblock/
+    ],
+    greedy: [
+      /^fa-/,
+      /^leaflet-/,
+      /^katex-/,
+      /^mermaid/,
+      /datatable/,
+      /^cky-/,
+      /clipboard-/,
+      /command-/,
+      /search-/,
+      /suggestion__/,
+      /testimonial-/,
+      /preview-/,
+      /^hljs-/,
+      /^language-/,
+      /page-item/,
+      /page-link/,
+      /pagination/,
+      /nav-item/,
+      /nav-link/,
+      /navbar-/,
+      /^nav-/,
+      /table-responsive/,
+      /^d-none-/,
+      /fade/,
+      /^translate/
+    ]
+  }
+})
+const autoprefixer = require('autoprefixer')({})
+const cssnano = require('cssnano')({
+  preset: ['default', { mergeLonghand: false }]
 })
 
 module.exports = {
   plugins: [
+    purgecss,
     autoprefixer,
-    cssnano,
-    purgecss
+    cssnano
   ]
 }

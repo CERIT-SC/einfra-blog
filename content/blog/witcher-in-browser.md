@@ -105,7 +105,7 @@ To showcase the capabilities of our project, we also tested running a computer g
 
 ## See the Result  
 
-{{< youtube id="UNiEZSw_3KE" autoplay=false autotitle=false title="Witcher" >}}
+{{< youtube media-id="UNiEZSw_3KE" autoplay=false autotitle=false title="Witcher" >}}
 
 ## Final Thoughts  
 

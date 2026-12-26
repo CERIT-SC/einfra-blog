@@ -1,14 +1,16 @@
 [main]
 separator = "-"
 description = "Hinode is a clean documentation and blog theme for your Hugo site based on Bootstrap 5."
-enableDarkMode = true
 enableLanguageSelectionStorage = false
-modes = ["light", "dark"]
 canonifyAssetsURLs = false
 endorse = true
 footerBelowFold = false
 loading = "lazy"
 breakpoint = "md"
+[main.colorMode]
+enabled = true
+modes = ["light", "dark"]
+toggle = false
 [main.internalLinks]
 validate = true
 pretty = false
@@ -16,7 +18,8 @@ pretty = false
 cue = false
 tab = false
 [main.build]
-transpiler = "libsass"
+transpiler = "dartsass"
+silenceDeprecations = true
 
 [debugging]
 showJS = false
@@ -40,12 +43,13 @@ logo = "/img/logo-einfra.svg"
 color = "dark"
 fixed = true
 offset = "5.5rem"
-search = true
-searchModal = false
 breadcrumb = true
 toc = true
 sidebar = true
 size = "md"
+[navigation.search]
+enabled = true
+modal = false
 
 [messages]
 placement = "bottom-right"
@@ -157,6 +161,3 @@ locale = "en_US"
 
 [links]
 hinode = "https://gethinode.com"
-
-[thumbnails]
-ratio = ""
